@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Pick a Card</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>PICK A CARD!</h1>
+
+    <div class="cards">
+        <div class="card" onclick="location.href='card1.html'">💌</div>
+        <div class="card" onclick="location.href='card2.html'">💌</div>
+        <div class="card" onclick="location.href='card3.html'">💌</div>
+    </div>
+
+    <br><br>
+    <button onclick="goBack()">⬅ BACK</button>
+</div>
+
+<script>
+function goBack(){
+    // kalau mau reset pilihan
+    localStorage.clear();
+
+    window.location.href = "index.html";
+}
+</script>
+
+</body>
+</html>

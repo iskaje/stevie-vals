@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine For Wifey</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:#eee;
+}
+
+.card{
+  width:1100px;
+  height:600px;
+  background:#d62828;
+  position:relative;
+  overflow:hidden;
+  font-family:'Press Start 2P', cursive;
+  color:white;
+  border-radius:10px;
+}
+
+/* dotted pattern */
+.card::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background-image: radial-gradient(white 2px, transparent 2px);
+  background-size:20px 20px;
+  opacity:0.2;
+  pointer-events:none;
+}
+
+/* BIG SOLID BOX */
+.glass-box{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  width:700px;
+  height:350px;
+  background:white;
+  border:4px solid black;
+  border-radius:20px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  z-index:2;
+  color:#d62828;
+}
+
+/* SMALL TRANSPARENT BOX BEHIND GAME OVER */
+.title-box{
+  padding:20px 50px;
+  background:rgba(255,255,255,0.25);
+  backdrop-filter:blur(6px);
+  -webkit-backdrop-filter:blur(6px);
+  border-radius:15px;
+  margin-bottom:30px;
+}
+
+/* text */
+.title{
+  font-size:40px;
+  margin:0;
+}
+
+.subtitle{
+  font-size:16px;
+  margin-bottom:40px;
+}
+
+.buttons{
+  display:flex;
+  gap:50px;
+}
+
+.btn{
+  width:180px;
+  height:60px;
+  background:#d62828;
+  color:white;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-size:14px;
+  cursor:pointer;
+  border-radius:30px;
+  user-select:none;
+  transition:0.2s;
+}
+
+.btn:hover{
+  transform:scale(1.08);
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+  <div class="glass-box">
+
+    <div class="title-box">
+      <div class="title">GAME OVER</div>
+    </div>
+
+    <div class="subtitle">PLAY AGAIN?</div>
+
+    <div class="buttons">
+      <div class="btn" onclick="goHome()">YES</div>
+      <div class="btn" onclick="closeWeb()">NO</div>
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+function goHome(){
+  window.location.href = "index.html";
+}
+
+function closeWeb(){
+  window.open('', '_self');
+  window.close();
+
+  setTimeout(function(){
+    document.body.innerHTML =
+    "<h1 style='text-align:center;margin-top:200px;font-family:Arial;color:white;background:#d62828;height:100vh;'>Bye bye ❤️</h1>";
+  },200);
+}
+</script>
+
+</body>
+</html>
